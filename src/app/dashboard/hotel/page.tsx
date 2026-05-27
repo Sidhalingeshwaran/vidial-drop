@@ -91,9 +91,9 @@ export default function HotelDashboard() {
   const netEarnings = grossRevenue - commissionPaid;
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl flex-1 flex flex-col gap-8">
+    <div className="container mx-auto px-3 py-6 sm:px-4 sm:py-8 max-w-6xl flex-1 flex flex-col gap-6 sm:gap-8">
       {/* Top Selector Panel */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/5 border border-white/5 p-6 rounded-3xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/5 border border-white/5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-brand-orange/5 rounded-full blur-3xl" />
         <div>
           <div className="flex items-center gap-2">
@@ -102,14 +102,14 @@ export default function HotelDashboard() {
             </span>
             <span className="text-xs text-gray-500 font-medium">Platform Fee: {activeHotel.commissionRate}%</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white mt-1">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mt-1">
             {activeHotel.name} Kitchen
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">Manage live order requests, advance chef status, and track commissions.</p>
         </div>
 
         {/* Hotel Switcher */}
-        <div className="flex items-center gap-2 bg-brand-deep/50 border border-white/5 p-2 rounded-2xl">
+        <div className="w-full md:w-auto flex items-center justify-between sm:justify-start gap-2 bg-brand-deep/50 border border-white/5 p-2 rounded-2xl">
           <label className="text-[10px] text-gray-500 uppercase font-bold tracking-wider px-2">Swap Kitchen:</label>
           <select
             value={selectedHotelId}
@@ -138,11 +138,11 @@ export default function HotelDashboard() {
               <AlertTriangle className="w-4 h-4" /> Live Incoming Orders ({incomingOrders.length})
             </h3>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {incomingOrders.map((o) => (
                 <div
                   key={o.id}
-                  className="glass-panel-orange p-5 rounded-3xl border-brand-orange/40 relative overflow-hidden animate-pulse-glow"
+                  className="glass-panel-orange p-4 sm:p-5 rounded-2xl sm:rounded-3xl border-brand-orange/40 relative overflow-hidden animate-pulse-glow"
                 >
                   <div className="flex justify-between items-start">
                     <div>
@@ -156,7 +156,7 @@ export default function HotelDashboard() {
                     </div>
 
                     <div className="text-right">
-                      <span className="text-lg font-bold text-white block">₹{o.subtotal}</span>
+                      <span className="text-base font-bold text-white block">₹{o.subtotal}</span>
                       <span className="text-[9px] text-gray-500">Platform Comm: -₹{o.commission}</span>
                     </div>
                   </div>
@@ -175,7 +175,7 @@ export default function HotelDashboard() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="mt-6 flex items-center gap-3">
+                  <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <button
                       onClick={() => updateOrderStatus(o.id, "ACCEPTED")}
                       className="flex-1 bg-brand-orange hover:bg-brand-red text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
@@ -184,9 +184,9 @@ export default function HotelDashboard() {
                     </button>
                     <button
                       onClick={() => rejectOrder(o.id)}
-                      className="glass-panel border-white/5 hover:bg-white/5 text-gray-400 hover:text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all active:scale-95"
+                      className="glass-panel border-white/5 hover:bg-white/5 text-gray-400 hover:text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all text-center active:scale-95"
                     >
-                      <X className="w-4 h-4" /> Reject
+                      <X className="w-4 h-4 inline-block mr-1" /> Reject
                     </button>
                   </div>
                 </div>
@@ -197,9 +197,9 @@ export default function HotelDashboard() {
       </AnimatePresence>
 
       {/* Main Kitchen Operations Layout */}
-      <div className="grid md:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Left Side: Kitchen Active preparing queue */}
-        <div className="md:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-6">
           <h3 className="text-xs uppercase font-extrabold tracking-wider text-brand-orange flex items-center gap-2">
             🍳 Chef's Cooking Board ({preparingOrders.length} active)
           </h3>
@@ -209,7 +209,7 @@ export default function HotelDashboard() {
               preparingOrders.map((o) => (
                 <div
                   key={o.id}
-                  className="glass-panel p-5 rounded-3xl border-white/5 relative overflow-hidden flex flex-col justify-between"
+                  className="glass-panel p-4 sm:p-5 rounded-2xl sm:rounded-3xl border-white/5 relative overflow-hidden flex flex-col justify-between"
                 >
                   <div className="flex justify-between items-start border-b border-white/5 pb-3">
                     <div>
@@ -276,7 +276,7 @@ export default function HotelDashboard() {
                 </div>
               ))
             ) : (
-              <div className="py-16 text-center text-gray-500 text-xs glass-panel rounded-3xl border-white/5">
+              <div className="py-16 text-center text-gray-500 text-xs glass-panel rounded-2xl sm:rounded-3xl border-white/5">
                 No orders are currently in preparation. Take a breath! 🥗
               </div>
             )}
@@ -284,34 +284,34 @@ export default function HotelDashboard() {
         </div>
 
         {/* Right Side: Operations management & Earnings */}
-        <div className="md:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-4 sm:space-y-6">
           <h3 className="text-xs uppercase font-extrabold tracking-wider text-brand-orange flex items-center gap-2">
             📈 Kitchen Analytics & Menu
           </h3>
 
           {/* Stats widget grid */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white/5 border border-white/5 p-4 rounded-2xl">
+            <div className="bg-white/5 border border-white/5 p-4 rounded-xl sm:rounded-2xl">
               <span className="text-[9px] text-gray-500 uppercase font-bold tracking-wider block">Total Orders</span>
-              <strong className="text-xl font-extrabold text-white mt-1 block">{totalOrdersCount}</strong>
+              <strong className="text-lg sm:text-xl font-extrabold text-white mt-1 block">{totalOrdersCount}</strong>
             </div>
-            <div className="bg-white/5 border border-white/5 p-4 rounded-2xl">
+            <div className="bg-white/5 border border-white/5 p-4 rounded-xl sm:rounded-2xl">
               <span className="text-[9px] text-gray-500 uppercase font-bold tracking-wider block">Gross Sales</span>
-              <strong className="text-xl font-extrabold text-white mt-1 block">₹{grossRevenue}</strong>
+              <strong className="text-lg sm:text-xl font-extrabold text-white mt-1 block">₹{grossRevenue}</strong>
             </div>
-            <div className="bg-white/5 border border-white/5 p-4 rounded-2xl">
-              <span className="text-[9px] text-gray-500 uppercase font-bold tracking-wider block">Platform Commission</span>
-              <strong className="text-xl font-extrabold text-red-400 mt-1 block">₹{commissionPaid}</strong>
-              <span className="text-[8px] text-gray-500">Slice: {activeHotel.commissionRate}%</span>
+            <div className="bg-white/5 border border-white/5 p-4 rounded-xl sm:rounded-2xl">
+              <span className="text-[9px] text-gray-500 uppercase font-bold tracking-wider block">Commission</span>
+              <strong className="text-lg sm:text-xl font-extrabold text-red-400 mt-1 block">₹{commissionPaid}</strong>
+              <span className="text-[8px] text-gray-500">Cut: {activeHotel.commissionRate}%</span>
             </div>
-            <div className="bg-white/5 border border-white/5 p-4 rounded-2xl">
+            <div className="bg-white/5 border border-white/5 p-4 rounded-xl sm:rounded-2xl">
               <span className="text-[9px] text-gray-500 uppercase font-bold tracking-wider block">Net Profit</span>
-              <strong className="text-xl font-extrabold text-emerald-500 mt-1 block">₹{netEarnings}</strong>
+              <strong className="text-lg sm:text-xl font-extrabold text-emerald-500 mt-1 block">₹{netEarnings}</strong>
             </div>
           </div>
 
           {/* Peak Timings chart */}
-          <div className="glass-panel p-5 rounded-3xl border-white/5">
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl sm:rounded-3xl border-white/5">
             <h4 className="font-extrabold text-xs text-white mb-4 uppercase tracking-wider flex items-center gap-1.5">
               <PieChart className="w-4 h-4 text-brand-orange" /> Peak Order Timings
             </h4>
@@ -342,7 +342,7 @@ export default function HotelDashboard() {
           </div>
 
           {/* Menu Management Box */}
-          <div className="glass-panel p-5 rounded-3xl border-white/5 space-y-4">
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl sm:rounded-3xl border-white/5 space-y-4">
             <div className="flex justify-between items-center pb-2 border-b border-white/5">
               <h4 className="font-extrabold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Store className="w-4 h-4 text-brand-orange" /> Menu Catalog ({activeHotel.menu.length})
@@ -363,7 +363,7 @@ export default function HotelDashboard() {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   onSubmit={handleAddFoodSubmit}
-                  className="bg-brand-deep/60 p-4 rounded-2xl border border-white/5 space-y-3 overflow-hidden text-xs"
+                  className="bg-brand-deep/60 p-4 rounded-xl border border-white/5 space-y-3 overflow-hidden text-xs"
                 >
                   <div className="space-y-1">
                     <label className="text-[9px] uppercase font-bold text-gray-400">Dish Name</label>
@@ -421,7 +421,7 @@ export default function HotelDashboard() {
 
                   <button
                     type="submit"
-                    className="w-full py-2 bg-brand-orange hover:bg-brand-red text-white font-bold text-xs rounded-xl active:scale-95 transition-all flex items-center justify-center gap-1"
+                    className="w-full py-2.5 bg-brand-orange hover:bg-brand-red text-white font-bold text-xs rounded-xl active:scale-95 transition-all flex items-center justify-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" /> Inject to Catalog
                   </button>

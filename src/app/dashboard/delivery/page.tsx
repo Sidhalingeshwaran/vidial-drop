@@ -55,9 +55,9 @@ export default function DeliveryDashboard() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl flex-1 flex flex-col gap-8">
+    <div className="container mx-auto px-3 py-6 sm:px-4 sm:py-8 max-w-6xl flex-1 flex flex-col gap-6 sm:gap-8">
       {/* Top Selector Panel */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/5 border border-white/5 p-6 rounded-3xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/5 border border-white/5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-brand-orange/5 rounded-full blur-3xl" />
         <div>
           <div className="flex items-center gap-2">
@@ -66,14 +66,14 @@ export default function DeliveryDashboard() {
             </span>
             <span className="text-xs text-gray-500 font-medium">Driver Phone: {activeDriver.phone}</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white mt-1">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mt-1">
             Agent {activeDriver.name}
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">Manage optimized batch routing and log Gate Counter drops.</p>
         </div>
 
         {/* Driver Selector */}
-        <div className="flex items-center gap-2 bg-brand-deep/50 border border-white/5 p-2 rounded-2xl">
+        <div className="w-full md:w-auto flex items-center justify-between sm:justify-start gap-2 bg-brand-deep/50 border border-white/5 p-2 rounded-2xl">
           <label className="text-[10px] text-gray-500 uppercase font-bold tracking-wider px-2">Swap Rider:</label>
           <select
             value={selectedDriverId}
@@ -90,9 +90,9 @@ export default function DeliveryDashboard() {
       </div>
 
       {/* Main Grid split */}
-      <div className="grid md:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Left Side: Active Batch Panel */}
-        <div className="md:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-6">
           <div className="flex justify-between items-center">
             <h3 className="text-xs uppercase font-extrabold tracking-wider text-brand-orange flex items-center gap-2">
               <Truck className="w-4 h-4" /> Active Batch Run
@@ -107,7 +107,7 @@ export default function DeliveryDashboard() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="glass-panel p-6 rounded-3xl border-white/10 space-y-6 relative overflow-hidden"
+                className="glass-panel p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-white/10 space-y-6 relative overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-orange/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -127,12 +127,12 @@ export default function DeliveryDashboard() {
                 </div>
 
                 {/* Simulated GPS Route Tracker Map */}
-                <div className="bg-brand-deep/50 p-4 rounded-2xl border border-white/5 space-y-3">
+                <div className="bg-brand-deep/50 p-4 rounded-xl sm:rounded-2xl border border-white/5 space-y-3">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-400 font-semibold flex items-center gap-1">
                       <Navigation className="w-3.5 h-3.5 text-brand-orange" /> Route Navigation Overlay
                     </span>
-                    <span className="text-[10px] text-gray-500">Progress: {deliveryLocationProgress}%</span>
+                    <span className="text-[10px] text-gray-500 font-bold">Progress: {deliveryLocationProgress}%</span>
                   </div>
 
                   {/* SVG Map Layout */}
@@ -191,23 +191,23 @@ export default function DeliveryDashboard() {
                     {batchOrders.map((o) => (
                       <div
                         key={o.id}
-                        className="bg-white/5 p-3.5 rounded-2xl border border-white/5 flex justify-between items-center text-xs"
+                        className="bg-white/5 p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border border-white/5 flex justify-between items-center text-xs"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange font-extrabold text-[10px]">
+                          <div className="w-8 h-8 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange font-extrabold text-[10px] shrink-0">
                             C{o.counterNumber}
                           </div>
-                          <div>
-                            <h5 className="font-extrabold text-white">{o.customerName}</h5>
-                            <span className="text-[9px] text-gray-500 block">
+                          <div className="min-w-0">
+                            <h5 className="font-extrabold text-white truncate">{o.customerName}</h5>
+                            <span className="text-[9px] text-gray-500 block truncate">
                               Room {o.customerRoom} • Phone: {o.customerPhone}
                             </span>
                           </div>
                         </div>
 
-                        <div className="text-right">
+                        <div className="text-right shrink-0">
                           <span className="font-extrabold text-white block">₹{o.total}</span>
-                          <span className="text-[9px] text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded-full block mt-1">
+                          <span className="text-[9px] text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded-full block mt-1 uppercase tracking-wider">
                             {o.status === "ARRIVED_AT_GATE" ? "Arrived" : o.status}
                           </span>
                         </div>
@@ -216,7 +216,7 @@ export default function DeliveryDashboard() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 text-[10px] text-gray-400 flex gap-2">
+                <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/5 border border-white/5 text-[10px] text-gray-400 flex gap-2">
                   <AlertCircle className="w-4 h-4 text-brand-orange shrink-0" />
                   <span>
                     Confirm that food orders are dropped off precisely at the gate counter numbered. Campus administration strictly forbids delivery inside boundaries.
@@ -228,7 +228,7 @@ export default function DeliveryDashboard() {
                 key="idle-state"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="py-16 text-center text-gray-500 text-xs glass-panel rounded-3xl border-white/5 flex flex-col items-center justify-center gap-3"
+                className="py-16 text-center text-gray-500 text-xs glass-panel rounded-2xl sm:rounded-3xl border-white/5 flex flex-col items-center justify-center gap-3"
               >
                 <span>📦</span>
                 <span>You are currently Idle. Wait for order batches to pool.</span>
@@ -247,13 +247,13 @@ export default function DeliveryDashboard() {
         </div>
 
         {/* Right Side: Smart Batching status logs */}
-        <div className="md:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-4 sm:space-y-6">
           <h3 className="text-xs uppercase font-extrabold tracking-wider text-brand-orange flex items-center gap-2">
             🧭 Batching Dispatch Center
           </h3>
 
           {/* 10-Minute Dispatcher Ticker */}
-          <div className="glass-panel p-5 rounded-3xl border-white/5 space-y-4">
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl sm:rounded-3xl border-white/5 space-y-4">
             <h4 className="font-extrabold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
               <Clock className="w-4 h-4 text-brand-orange" /> Pooling Countdown
             </h4>
@@ -262,7 +262,7 @@ export default function DeliveryDashboard() {
               <span className="text-gray-500 text-[10px] uppercase font-bold tracking-wider block mb-1">
                 Batch Closes In
               </span>
-              <span className="text-3xl md:text-4xl font-mono font-bold text-white tracking-widest text-glow-orange">
+              <span className="text-2xl sm:text-3xl md:text-4xl font-mono font-bold text-white tracking-widest text-glow-orange">
                 {formatTime(batchTimer)}
               </span>
             </div>
@@ -293,7 +293,7 @@ export default function DeliveryDashboard() {
           </div>
 
           {/* Historical Trips count */}
-          <div className="glass-panel p-5 rounded-3xl border-white/5 space-y-3">
+          <div className="glass-panel p-4 sm:p-5 rounded-2xl sm:rounded-3xl border-white/5 space-y-3">
             <h4 className="font-extrabold text-xs text-white uppercase tracking-wider">
               Rider Trip Logs
             </h4>

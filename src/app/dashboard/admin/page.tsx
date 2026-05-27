@@ -65,9 +65,9 @@ export default function AdminDashboard() {
   );
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl flex-1 flex flex-col gap-8">
+    <div className="container mx-auto px-3 py-6 sm:px-4 sm:py-8 max-w-6xl flex-1 flex flex-col gap-6 sm:gap-8">
       {/* Top Banner */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/5 border border-white/5 p-6 rounded-3xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/5 border border-white/5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-brand-orange/5 rounded-full blur-3xl" />
         <div>
           <div className="flex items-center gap-2">
@@ -76,7 +76,7 @@ export default function AdminDashboard() {
             </span>
             <span className="text-xs text-gray-500 font-medium">Secured Node Console</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white mt-1">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white mt-1">
             Vidial Drop Admin Board
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">Global operations supervisor, kitchen billing controls, and batch monitoring.</p>
@@ -86,7 +86,7 @@ export default function AdminDashboard() {
         <button
           onClick={handleDownloadFlyer}
           disabled={downloadingFlyer}
-          className="bg-white hover:bg-gray-100 text-black font-bold text-xs px-5 py-2.5 rounded-full transition-all active:scale-95 flex items-center gap-2 shadow"
+          className="w-full sm:w-auto bg-white hover:bg-gray-100 text-black font-bold text-xs px-5 py-2.5 rounded-full transition-all active:scale-95 flex items-center justify-center gap-2 shadow"
         >
           {downloadingFlyer ? (
             "Generating Flyer PDF..."
@@ -99,19 +99,19 @@ export default function AdminDashboard() {
       </div>
 
       {/* Main Scorecard stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Gross Platforms Sales", val: `₹${totalSales}`, icon: DollarSign, color: "text-brand-orange bg-brand-orange/10" },
+          { label: "Gross Platform Sales", val: `₹${totalSales}`, icon: DollarSign, color: "text-brand-orange bg-brand-orange/10" },
           { label: "Commissions Collected", val: `₹${platformCommissionsCollected}`, icon: Percent, color: "text-emerald-400 bg-emerald-500/10" },
           { label: "Active Kitchen Partners", val: activeHotelsCount, icon: Store, color: "text-blue-400 bg-blue-500/10" },
           { label: "Live Delivery Batches", val: activeBatchesCount, icon: TrendingUp, color: "text-purple-400 bg-purple-500/10" }
         ].map((s, idx) => {
           const Icon = s.icon;
           return (
-            <div key={idx} className="bg-white/5 border border-white/5 p-4 rounded-2xl flex items-center gap-4 justify-between">
+            <div key={idx} className="bg-white/5 border border-white/5 p-4 rounded-xl sm:rounded-2xl flex items-center gap-4 justify-between">
               <div>
                 <span className="text-[9px] text-gray-500 uppercase font-bold tracking-wider block">{s.label}</span>
-                <strong className="text-xl md:text-2xl font-extrabold text-white mt-1 block">{s.val}</strong>
+                <strong className="text-lg sm:text-xl md:text-2xl font-extrabold text-white mt-1 block">{s.val}</strong>
               </div>
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${s.color}`}>
                 <Icon className="w-5 h-5" />
@@ -122,9 +122,9 @@ export default function AdminDashboard() {
       </div>
 
       {/* Operations Split */}
-      <div className="grid md:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Left Side: Kitchen billing & Commission slider manager */}
-        <div className="md:col-span-6 space-y-6">
+        <div className="lg:col-span-6 space-y-4 sm:space-y-6">
           <h3 className="text-xs uppercase font-extrabold tracking-wider text-brand-orange flex items-center gap-2">
             ⚙️ Commission Rate & Kitchen controls
           </h3>
@@ -133,7 +133,7 @@ export default function AdminDashboard() {
             {hotels.map((hotel) => (
               <div
                 key={hotel.id}
-                className="glass-panel p-5 rounded-3xl border-white/5 space-y-4 relative overflow-hidden"
+                className="glass-panel p-4 sm:p-5 rounded-2xl sm:rounded-3xl border-white/5 space-y-4 relative overflow-hidden"
               >
                 <div className="flex justify-between items-center pb-2 border-b border-white/5">
                   <div className="flex items-center gap-3">
@@ -180,8 +180,8 @@ export default function AdminDashboard() {
         </div>
 
         {/* Right Side: Global live order feed monitor */}
-        <div className="md:col-span-6 space-y-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="lg:col-span-6 space-y-4 sm:space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <h3 className="text-xs uppercase font-extrabold tracking-wider text-brand-orange flex items-center gap-2">
               <ListOrdered className="w-4 h-4" /> Global Orders monitor
             </h3>
@@ -204,7 +204,7 @@ export default function AdminDashboard() {
               filteredOrders.map((o) => (
                 <div
                   key={o.id}
-                  className="bg-white/5 border border-white/5 p-3.5 rounded-2xl flex justify-between items-center text-xs"
+                  className="bg-white/5 border border-white/5 p-3.5 rounded-xl sm:rounded-2xl flex justify-between items-center text-xs"
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -242,8 +242,8 @@ export default function AdminDashboard() {
       </div>
 
       {/* Downloadable QR Code Flyer Showcase */}
-      <section className="py-8 border-t border-white/5">
-        <div className="max-w-xl mx-auto glass-panel p-6 rounded-3xl border-white/10 text-center space-y-4 relative">
+      <section className="py-6 border-t border-white/5">
+        <div className="max-w-xl mx-auto glass-panel p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-white/10 text-center space-y-4 relative">
           <div className="absolute top-2 right-2 flex items-center gap-1.5 px-2 py-0.5 rounded bg-brand-orange/20 text-brand-orange text-[9px] font-bold uppercase tracking-wider">
             Flyer Preview
           </div>
@@ -255,11 +255,11 @@ export default function AdminDashboard() {
           </p>
 
           {/* Styled Flyer Visualizer */}
-          <div className="bg-white p-6 rounded-2xl w-44 h-52 mx-auto flex flex-col items-center justify-between text-black shadow-xl">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl w-full max-w-[180px] sm:max-w-[200px] h-52 mx-auto flex flex-col items-center justify-between text-black shadow-xl">
             <span className="font-black text-xs tracking-tight bg-gradient-to-r from-brand-orange to-brand-red bg-clip-text text-transparent">
               Vidial Drop
             </span>
-            <QrCode className="w-24 h-24 text-black" />
+            <QrCode className="w-20 h-20 sm:w-24 sm:h-24 text-black" />
             <span className="text-[8px] font-bold uppercase tracking-widest text-gray-500">
               “Drop. Pick. Enjoy.”
             </span>
