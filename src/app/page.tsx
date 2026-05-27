@@ -18,7 +18,9 @@ import {
   ArrowRight,
   Users,
   Smartphone,
-  Info
+  Info,
+  Menu,
+  X
 } from "lucide-react";
 
 export default function LandingPage() {
@@ -26,6 +28,7 @@ export default function LandingPage() {
   const { batchTimer, forceDispatchBatch } = useAppState();
   const [qrScanned, setQrScanned] = useState(false);
   const [scanning, setScanning] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Format countdown for batch timer
   const formatTime = (seconds: number) => {
@@ -94,7 +97,7 @@ export default function LandingPage() {
             <a href="#qr-section" className="hover:text-brand-orange transition-colors">Scan to Order</a>
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4">
             <Link
               href="/auth"
               className="text-sm font-medium text-gray-300 hover:text-white transition-colors"
@@ -108,8 +111,76 @@ export default function LandingPage() {
               Order Now <ShoppingBag className="w-3.5 h-3.5" />
             </Link>
           </div>
+
+          {/* Mobile menu toggle */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 text-gray-400 hover:text-white transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </header>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden glass-panel border-b border-white/5 overflow-hidden z-30"
+          >
+            <div className="flex flex-col gap-4 p-6 text-sm font-semibold text-gray-300">
+              <a
+                href="#how-it-works"
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-brand-orange transition-colors py-2 border-b border-white/5"
+              >
+                How It Works
+              </a>
+              <a
+                href="#batching"
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-brand-orange transition-colors py-2 border-b border-white/5"
+              >
+                Batch Delivery
+              </a>
+              <a
+                href="#popular"
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-brand-orange transition-colors py-2 border-b border-white/5"
+              >
+                Popular Foods
+              </a>
+              <a
+                href="#qr-section"
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-brand-orange transition-colors py-2 border-b border-white/5"
+              >
+                Scan to Order
+              </a>
+
+              <div className="flex items-center justify-between pt-4 mt-2 border-t border-white/5">
+                <Link
+                  href="/auth"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-gray-300 hover:text-white transition-colors"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/auth"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="bg-gradient-to-r from-brand-orange to-brand-red text-white text-xs font-bold px-6 py-2.5 rounded-full shadow-lg shadow-brand-orange/20 flex items-center gap-2"
+                >
+                  Order Now <ShoppingBag className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Hero Section */}
       <section className="relative pt-20 pb-24 overflow-hidden flex-1 flex flex-col justify-center">

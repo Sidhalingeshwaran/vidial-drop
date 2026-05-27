@@ -50,6 +50,7 @@ export default function CustomerDashboard() {
   const [upiId, setUpiId] = useState("priya@okhdfcbank");
   const [isPaying, setIsPaying] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [activeTabMobile, setActiveTabMobile] = useState<"catalog" | "orders">("catalog");
 
   // Group all items from all hotels into a single master catalog
   const catalog: MenuItem[] = hotels.reduce((all, hotel) => {
@@ -99,7 +100,7 @@ export default function CustomerDashboard() {
   const activeOrders = orders.filter((o) => o.status !== "COMPLETED");
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl flex-1 flex flex-col gap-8">
+    <div className="container mx-auto px-4 py-8 pb-20 md:pb-8 max-w-6xl flex-1 flex flex-col gap-8">
       {/* Top Welcome Panel */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/5 border border-white/5 p-6 rounded-3xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-brand-orange/5 rounded-full blur-3xl" />
@@ -142,7 +143,7 @@ export default function CustomerDashboard() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="space-y-4"
+            className={`space-y-4 ${activeTabMobile === "orders" ? "block" : "hidden md:block"}`}
           >
             <h3 className="text-xs uppercase font-extrabold tracking-wider text-brand-orange flex items-center gap-2">
               <TrendingUp className="w-4 h-4" /> Track Active Orders ({activeOrders.length})
@@ -288,7 +289,7 @@ export default function CustomerDashboard() {
       </AnimatePresence>
 
       {/* Main Dashboard Shop Layout */}
-      <div className="grid md:grid-cols-12 gap-8 items-start">
+      <div className={`grid md:grid-cols-12 gap-8 items-start ${activeTabMobile === "catalog" ? "block" : "hidden md:block"}`}>
         {/* Left Side catalog browser */}
         <div className="md:col-span-12 space-y-6">
           {/* Filters, search, cart trigger */}
@@ -731,6 +732,51 @@ export default function CustomerDashboard() {
           </div>
         )}
       </AnimatePresence>
+
+      {/* Mobile Sticky Bottom Navigation Bar */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-black/85 backdrop-blur-lg border-t border-white/5 py-2.5 px-6 flex justify-around items-center">
+        <button
+          onClick={() => setActiveTabMobile("catalog")}
+          className={`flex flex-col items-center gap-1 transition-all ${
+            activeTabMobile === "catalog" ? "text-brand-orange scale-110 font-bold" : "text-gray-500 hover:text-gray-300"
+          }`}
+        >
+          <ShoppingBag className="w-5 h-5" />
+          <span className="text-[9px]">Menu Shop</span>
+        </button>
+
+        <button
+          onClick={() => {
+            setIsCartOpen(true);
+          }}
+          className="flex flex-col items-center gap-1 text-gray-500 hover:text-gray-300 relative"
+        >
+          <div className="relative">
+            <ShoppingBag className="w-5 h-5" />
+            {cart.length > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 bg-brand-orange text-white text-[8px] font-black w-4 h-4 rounded-full border border-black flex items-center justify-center">
+                {cart.reduce((s, i) => s + i.quantity, 0)}
+              </span>
+            )}
+          </div>
+          <span className="text-[9px]">Basket</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTabMobile("orders")}
+          className={`flex flex-col items-center gap-1 transition-all relative ${
+            activeTabMobile === "orders" ? "text-brand-orange scale-110 font-bold" : "text-gray-500 hover:text-gray-300"
+          }`}
+        >
+          <div className="relative">
+            <Clock className="w-5 h-5" />
+            {activeOrders.length > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 bg-brand-orange w-2 h-2 rounded-full animate-ping" />
+            )}
+          </div>
+          <span className="text-[9px]">Track Runs</span>
+        </button>
+      </div>
     </div>
   );
 }
